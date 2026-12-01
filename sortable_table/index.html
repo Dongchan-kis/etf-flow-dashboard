@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+    }
+    th button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: inherit;
+      cursor: pointer;
+    }
+    th button:hover, th button:focus-visible {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div id="content"></div>
+  <script>
+    const content = document.getElementById("content");
+    const collator = new Intl.Collator("ko", { numeric: true });
+
+    function send(type, fields = {}) {
+      window.parent.postMessage(
+        { isStreamlitMessage: true, type, ...fields },
+        "*"
+      );
+    }
+
+    function resize() {
+      send("streamlit:setFrameHeight", {
+        height: Math.ceil(content.getBoundingClientRect().height) + 2
+      });
+    }
+
+    function updateHeaders(table, column, ascending) {
+      const headers = Array.from(table.tHead.rows[0].cells);
+      const direction = ascending ? "ascending" : "descending";
+      const arrow = ascending ? " ↑" : " ↓";
+
+      for (const [index, header] of headers.entries()) {
+        const active = index === column;
+        header.setAttribute("aria-sort", active ? direction : "none");
+        header.querySelector(".arrow").textContent = active ? arrow : "";
+      }
+    }
+
+    content.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-column]");
+      if (!button) return;
+
+      const table = button.closest("table");
+      const header = button.closest("th");
+      const column = Number(button.dataset.column);
+      const previous = header.getAttribute("aria-sort");
+      const numeric = header.classList.contains("number");
+      const ascending = previous === "none"
+        ? !numeric
+        : previous === "descending";
+
+      const body = table.tBodies[0];
+      const rows = Array.from(body.rows);
+
+      rows.sort((left, right) => {
+        const a = left.cells[column].dataset.sortValue;
+        const b = right.cells[column].dataset.sortValue;
+
+        if (a === b) return 0;
+        if (a === "") return 1;
+        if (b === "") return -1;
+
+        const comparison = numeric
+          ? Number(a) - Number(b)
+          : collator.compare(a, b);
+
+        return ascending ? comparison : -comparison;
+      });
+
+      const sortedRows = document.createDocumentFragment();
+      for (const row of rows) {
+        sortedRows.appendChild(row);
+      }
+      body.appendChild(sortedRows);
+
+      updateHeaders(table, column, ascending);
+      resize();
+    });
+
+    window.addEventListener("message", (event) => {
+      if (event.source !== window.parent || event.data?.type !== "streamlit:render") {
+        return;
+      }
+
+      const { markup, column, ascending } = event.data.args;
+      document.body.style.color = event.data.theme?.textColor || "";
+      content.innerHTML = markup;
+
+      updateHeaders(content.querySelector("table"), column, ascending);
+      resize();
+    });
+
+    new ResizeObserver(resize).observe(content);
+    send("streamlit:componentReady", { apiVersion: 1 });
+    resize();
+  </script>
+</body>
+</html>
