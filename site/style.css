@@ -1,0 +1,183 @@
+:root {
+  --text: #31333f;
+  --text-muted: rgba(49, 51, 63, 0.6);
+  --border: #d9dee7;
+  --input-bg: #f0f2f6;
+  --accent: #ff4b4b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  padding: 2.5rem 3rem 4rem;
+}
+
+/* ---------- 머리말 ---------- */
+
+.title {
+  margin: 0 0 0.25rem;
+  font-family: "Noto Serif KR", "Noto Serif CJK KR", "Batang", serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  line-height: 1.25;
+}
+
+.caption {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* ---------- 검색·정렬 ---------- */
+
+.controls {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field-label,
+.radio-group legend {
+  font-size: 0.875rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--input-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radio-group legend {
+  width: 100%;
+  margin-bottom: 0.35rem;
+  padding: 0;
+}
+
+.radio-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.radio-group input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.notice {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: rgba(28, 131, 225, 0.1);
+  color: #004280;
+}
+
+.notice.error {
+  background: rgba(255, 43, 43, 0.09);
+  color: #7d353b;
+}
+
+/* ---------- 표 ---------- */
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.etf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.etf-table th,
+.etf-table td {
+  padding: 0.65rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  /* 한글 단어·종목코드가 글자 단위로 쪼개지지 않도록 */
+  word-break: keep-all;
+}
+
+.etf-table th.number,
+.etf-table td.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.etf-table .number .cell-value {
+  white-space: nowrap;
+}
+
+.etf-table th.etf,
+.etf-table td.etf {
+  min-width: 22rem;
+}
+
+.etf-table .cell-value {
+  overflow-wrap: break-word;
+}
+
+.etf-table th button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.etf-table th button:hover,
+.etf-table th button:focus-visible {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .etf-table {
+    min-width: 1050px;
+  }
+
+  .etf-table th button {
+    min-height: 44px;
+    padding: 0.25rem 0;
+  }
+}
