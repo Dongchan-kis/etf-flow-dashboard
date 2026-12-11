@@ -166,6 +166,10 @@
       signDisplay: "exceptZero",
     });
 
+    const maxAmount = Math.max(
+      0, ...[...inflows, ...outflows].map(({ amount }) => Math.abs(amount))
+    );
+
     function renderList(id, rows) {
       const list = document.getElementById(id);
       list.replaceChildren();
@@ -179,8 +183,26 @@
 
       for (const row of rows) {
         const item = document.createElement("li");
-        item.textContent = `${row.name} · ${formatAmount.format(row.amount / 100)}억원`;
-        list.appendChild(item);
+        const label = document.createElement("div");
+        label.className = "flow-label";
+
+        const name = document.createElement("span");
+        name.textContent = row.name;
+        const amount = document.createElement("span");
+        amount.className = "flow-amount";
+        amount.textContent = `${formatAmount.format(row.amount / 100)}억원`;
+        label.append(name, amount);
+
+        const track = document.createElement("div");
+        track.className = "flow-track";
+        track.setAttribute("aria-hidden", "true");
+        const bar = document.createElement("div");
+        bar.className = "flow-bar";
+        bar.style.width = `${maxAmount ? Math.abs(row.amount) / maxAmount * 100 : 0}%`;
+        track.append(bar);
+
+        item.append(label, track);
+        list.append(item);
       }
     }
 
