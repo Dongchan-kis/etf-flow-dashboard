@@ -181,3 +181,70 @@ body {
     padding: 0.25rem 0;
   }
 }
+
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.flow-panel {
+  padding: 1rem;
+  border: 1px solid #d9dee7;
+  border-radius: 0.75rem;
+}
+
+.flow-panel h2 {
+  margin-top: 0;
+}
+
+.flow-inflow {
+  --flow-color: #b42336;
+}
+
+.flow-outflow {
+  --flow-color: #1950a0;
+}
+
+.flow-list {
+  margin: 0;
+  padding-inline-start: 1.8rem;
+}
+
+.flow-list li + li {
+  margin-top: 0.75rem;
+}
+
+.flow-label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.flow-amount {
+  color: var(--flow-color);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.flow-track {
+  height: 0.45rem;
+  margin-top: 0.3rem;
+  background: #edf0f4;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.flow-bar {
+  height: 100%;
+  background: var(--flow-color);
+  border-radius: inherit;
+}
+
+@media (max-width: 760px) {
+  .flow-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
