@@ -153,13 +153,40 @@ def read_stock_demand(path: Path) -> dict:
                     "etf": parse_etf_ranks(cells[7]),
                 }
             )
+        flow_records = []
+        if "etf_flow" in workbook.sheetnames:
+            for code, name, amount in workbook["etf_flow"].iter_rows(
+                min_row=2, max_col=3, values_only=True
+            ):
+                code = clean_text(code)
+                name = clean_text(name)
+                amount = to_million_won(amount)
+                if code and name and amount is not None and amount != 0:
+                    flow_records.append(
+                        {"code": code, "name": name, "amount": amount}
+                    )
     finally:
         workbook.close()
 
     if not records:
         sys.exit("[오류] 코드와 종목이 모두 있는 행이 하나도 없습니다.")
 
-    return {"updatedAt": updated_at, "rows": records}
+    inflows = sorted(
+        (row for row in flow_records if row["amount"] > 0),
+        key=lambda row: row["amount"],
+        reverse=True,
+    )
+    outflows = sorted(
+        (row for row in flow_records if row["amount"] < 0),
+        key=lambda row: row["amount"],
+    )
+
+    return {
+        "updatedAt": updated_at,
+        "rows": records,
+        "inflowTop10": inflows[:10],
+        "outflowTop10": outflows[:10],
+    }
 
 
 def stamp_assets(index_html: str, out_dir: Path) -> str:
