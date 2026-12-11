@@ -156,9 +156,41 @@
   }
 
   // ---------- 시작 ----------
+  function renderFlowRankings(data) {
+    const section = document.getElementById("etf-flow-rankings");
+    const inflows = data.inflowTop10 ?? [];
+    const outflows = data.outflowTop10 ?? [];
+    const formatAmount = new Intl.NumberFormat("ko-KR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+      signDisplay: "exceptZero",
+    });
 
+    function renderList(id, rows) {
+      const list = document.getElementById(id);
+      list.replaceChildren();
+
+      if (rows.length === 0) {
+        const item = document.createElement("li");
+        item.textContent = "해당 ETF 없음";
+        list.appendChild(item);
+        return;
+      }
+
+      for (const row of rows) {
+        const item = document.createElement("li");
+        item.textContent = `${row.name} · ${formatAmount.format(row.amount / 100)}억원`;
+        list.appendChild(item);
+      }
+    }
+
+    renderList("etf-inflow-list", inflows);
+    renderList("etf-outflow-list", outflows);
+    section.hidden = inflows.length === 0 && outflows.length === 0;
+  }
   function init() {
     const data = window.STOCK_DEMAND;
+    if (data) renderFlowRankings(data);
     if (!data || !Array.isArray(data.rows)) {
       showError("데이터 파일(data.js)을 불러오지 못했습니다. scripts/build_data.py를 먼저 실행하세요.");
       return;
