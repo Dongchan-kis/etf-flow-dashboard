@@ -16,6 +16,15 @@
       <p class="caption" id="updated-at" hidden></p>
     </header>
 
+    <section id="etf-flow-rankings" aria-label="ETF 자금 흐름 순위" hidden>
+      <h2>ETF 자금 유입 상위 10개</h2>
+      <ol id="etf-inflow-list"></ol>
+
+      <h2>ETF 자금 유출 상위 10개</h2>
+      <ol id="etf-outflow-list"></ol>
+    </section>
+
+    <h2>종목별 자금 유출입</h2>
     <section class="controls" aria-label="검색 및 정렬">
       <label class="field">
         <span class="field-label">종목명 또는 종목코드 검색</span>
@@ -38,13 +47,6 @@
 
     <p class="notice" id="notice" role="status" hidden></p>
 
-    <section id="etf-flow-rankings" aria-label="ETF 자금 흐름 순위" hidden>
-      <h2>ETF 자금 유입 상위 10개</h2>
-      <ol id="etf-inflow-list"></ol>
-
-      <h2>ETF 자금 유출 상위 10개</h2>
-      <ol id="etf-outflow-list"></ol>
-    </section>
     <div class="table-scroll" id="table-wrap" role="region" aria-label="종목별 ETF 수급 표" tabindex="0">
       <table class="etf-table">
         <thead><tr id="table-head"></tr></thead>
