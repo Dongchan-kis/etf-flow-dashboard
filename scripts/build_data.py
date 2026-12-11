@@ -141,6 +141,11 @@ def read_stock_demand(path: Path) -> dict:
             code, name = clean_text(cells[0]), clean_text(cells[1])
             if not code or not name:
                 continue
+            
+            # 매수·매도 수요가 모두 0인 종목은 공개 표에서 제외합니다.
+            if to_million_won(cells[3]) == 0 and to_million_won(cells[4]) == 0:
+                continue
+            
             records.append(
                 {
                     "code": code,
